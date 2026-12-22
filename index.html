@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sound listening test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><span class="tab"></span><span class="brand">Listening test</span><span id="progress-text"></span></div>
+<div id="bar"><div id="bar-fill"></div></div></header>
+
+<main class="wrap">
+
+<section id="intro" hidden>
+  <h1>How alike do these sounds seem?</h1>
+  <p class="lede">You will hear ten everyday sounds. Each comes with five other versions, in a random order. For each version, rate how similar it sounds to the original.</p>
+  <ul class="facts">
+    <li><b>0</b> means unrecognisable, <b>100</b> means perfect.</li>
+    <li>A perfect version is not an exact copy. It sounds as if it had been recorded a few moments later, in the same place.</li>
+    <li>Listen to every version at least once. Replay anything as often as you like.</li>
+    <li>Use headphones in a quiet room. It takes about 12 minutes.</li>
+  </ul>
+  <p class="anon">It is anonymous: the test stores only your ratings and which sounds you heard. It asks for nothing about you and stores no name, email or address.</p>
+  <div class="setup">
+    <button class="play" id="volume-play" type="button" aria-label="Play a sound to set the volume"><span class="icon"></span>Play</button>
+    <span>Set a comfortable volume with this sound, then start.</span>
+  </div>
+  <button class="primary" id="start" type="button">Start the test</button>
+</section>
+
+<section id="trial" hidden>
+  <div class="original">
+    <button class="play big" id="original-play" type="button" aria-label="Play the original"><span class="icon"></span>Original</button>
+    <p>Listen to the original, then rate each version below against it.</p>
+  </div>
+  <div class="scale" aria-hidden="true"><span class="ends"><span>0 · unrecognisable</span><span>100 · perfect</span></span></div>
+  <ol id="versions"></ol>
+  <div class="next-row">
+    <p id="hint">Play every version and move every slider to go on.</p>
+    <button class="primary" id="next" type="button" disabled>Next</button>
+  </div>
+</section>
+
+<section id="done" hidden>
+  <h1 id="done-title">Thank you</h1>
+  <p class="lede" id="done-text">Your ratings are saved. You can close this page.</p>
+  <button class="primary" id="retry" type="button" hidden>Try again</button>
+</section>
+
+<section id="already" hidden>
+  <h1>You have taken this test already</h1>
+  <p class="lede">Thank you. Each person takes it once, so it will not start again in this browser.</p>
+</section>
+
+<section id="loading"><p class="lede">Loading the sounds…</p></section>
+
+</main>
+<footer><div class="wrap">
+  <p><b>About the sounds.</b> The original recordings are from the sound texture examples published by Antognini, Hoffman &amp; Weiss (<i>Audio texture synthesis with random neural networks</i>, ICASSP 2019), and are used with permission for this listening study only. Please do not download or reuse them. Some versions were made with the methods of Caracalla &amp; Roebel (<i>Sound texture synthesis using RI spectrograms</i>, ICASSP 2020) and of Antognini et al., for comparison. The test follows Caracalla &amp; Roebel's listening test.</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
