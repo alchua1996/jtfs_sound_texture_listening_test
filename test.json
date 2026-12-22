@@ -1,19 +1,17 @@
 {
- "version": "4d22dba1",
+ "version": "7003d090",
  "endpoint": "https://script.google.com/macros/s/AKfycbwR-q7Y1pSu5AKwZbVQNqFBFIk4SDGwCcWehZcakRQybcZUaNX4KCGWOkYqgI9s9uQd/exec",
+ "scale": [
+  1,
+  10
+ ],
  "trials": [
   {
    "id": "49e605",
    "reference": "a8e849c79f4d",
    "slots": [
     [
-     "e99ee8374dfa"
-    ],
-    [
-     "43b3efc785b3"
-    ],
-    [
-     "5410f6fef3bb"
+     "d31debc0122a"
     ],
     [
      "8734cb8fce2d",
@@ -23,7 +21,7 @@
      "e1ee1dad95b1"
     ],
     [
-     "d31debc0122a"
+     "43b3efc785b3"
     ]
    ]
   },
@@ -31,9 +29,6 @@
    "id": "493867",
    "reference": "5cf3ad51184d",
    "slots": [
-    [
-     "aa95a2e39546"
-    ],
     [
      "71a9dfe3d538",
      "a9996d148f73",
@@ -45,9 +40,6 @@
      "1a839703af6d"
     ],
     [
-     "71a585e544a8"
-    ],
-    [
      "35999f933554"
     ]
    ]
@@ -57,7 +49,10 @@
    "reference": "3f5a362b6122",
    "slots": [
     [
-     "9eed74e19841"
+     "c8ce952b512f"
+    ],
+    [
+     "11ce660599c8"
     ],
     [
      "63bb562abf33",
@@ -65,15 +60,6 @@
      "ac323ca295ce",
      "c696f0baba12",
      "6eda67615579"
-    ],
-    [
-     "11ce660599c8"
-    ],
-    [
-     "c8ce952b512f"
-    ],
-    [
-     "869815530d5f"
     ]
    ]
   },
@@ -85,20 +71,14 @@
      "1a1d685efc6d"
     ],
     [
-     "a9ae0d069cfb"
-    ],
-    [
-     "abeffe3dfdc9"
-    ],
-    [
-     "9ecfeff9ce29"
-    ],
-    [
      "710b51b0fee3",
      "214b5fc282a7",
      "fa00d7a363b6",
      "4bc1b92e649f",
      "d196b62e920d"
+    ],
+    [
+     "abeffe3dfdc9"
     ]
    ]
   },
@@ -110,20 +90,14 @@
      "c5e1723c49ca"
     ],
     [
+     "a2c0438a8f86"
+    ],
+    [
      "00504dfdb0f9",
      "c3fb8765e5e2",
      "1c70f75930c8",
      "b3fb77d003d5",
      "c2f7c6194759"
-    ],
-    [
-     "53beb96783e8"
-    ],
-    [
-     "8316b32aa9d7"
-    ],
-    [
-     "a2c0438a8f86"
     ]
    ]
   },
@@ -132,9 +106,6 @@
    "reference": "75ad8855fc4a",
    "slots": [
     [
-     "4a4d35591292"
-    ],
-    [
      "402cc09fd01d",
      "cdd9deae8ecc",
      "32acb72ca557",
@@ -142,13 +113,10 @@
      "7f962023530b"
     ],
     [
-     "d02d7248e3d8"
-    ],
-    [
-     "d58c0a3efd2f"
-    ],
-    [
      "8af11ddb1129"
+    ],
+    [
+     "d02d7248e3d8"
     ]
    ]
   },
@@ -157,10 +125,7 @@
    "reference": "987bb663213a",
    "slots": [
     [
-     "f2d60293ef39"
-    ],
-    [
-     "7ba6cfbdfe28"
+     "7a6945046522"
     ],
     [
      "dcb1065da7b4",
@@ -170,10 +135,7 @@
      "27ef198ab2f6"
     ],
     [
-     "e42ba3f836d2"
-    ],
-    [
-     "7a6945046522"
+     "7ba6cfbdfe28"
     ]
    ]
   },
@@ -181,15 +143,6 @@
    "id": "9ad329",
    "reference": "5cc862d75018",
    "slots": [
-    [
-     "b0f7ceb27ae7"
-    ],
-    [
-     "14eed6b5332f"
-    ],
-    [
-     "cd260c1324ec"
-    ],
     [
      "882af94e1c2f",
      "fd72e94fcfd9",
@@ -199,6 +152,9 @@
     ],
     [
      "f4c76d5f1f96"
+    ],
+    [
+     "cd260c1324ec"
     ]
    ]
   },
@@ -207,10 +163,7 @@
    "reference": "031e3056d75a",
    "slots": [
     [
-     "ce5005c062c5"
-    ],
-    [
-     "5de0b8f234fe"
+     "3139d0d49e48"
     ],
     [
      "717241da16f0",
@@ -218,9 +171,6 @@
      "1f2396e8b303",
      "9fa2cbf62902",
      "e7134b754c85"
-    ],
-    [
-     "3139d0d49e48"
     ],
     [
      "ebba88bf3070"
@@ -232,23 +182,17 @@
    "reference": "761a4f3f557a",
    "slots": [
     [
-     "c5481b5500e0"
+     "410d9fdd2976",
+     "8627b9e01bd0",
+     "4adb94f1d32a",
+     "edd813b27954",
+     "ca1a2fba27ba"
     ],
     [
      "caf0c0713f64"
     ],
     [
      "1493bcd0df35"
-    ],
-    [
-     "193afc9decf3"
-    ],
-    [
-     "410d9fdd2976",
-     "8627b9e01bd0",
-     "4adb94f1d32a",
-     "edd813b27954",
-     "ca1a2fba27ba"
     ]
    ]
   }

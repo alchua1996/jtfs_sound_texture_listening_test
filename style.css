@@ -31,24 +31,26 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--slate);outline-
 .big{min-height:56px;font-size:18px;padding:0 24px}
 .original{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--panel);padding:18px 20px;margin-bottom:22px}
 .original p{margin:0;flex:1 1 240px}
-.scale,.version{display:grid;grid-template-columns:44px 108px minmax(0,1fr) 44px;gap:14px;align-items:center}
+.scale,.version{display:grid;grid-template-columns:44px 108px minmax(0,1fr);gap:14px;align-items:center}
 .scale .ends{grid-column:3;display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
 #versions{list-style:none;margin:6px 0 0;padding:0}
 .version{padding:12px 0;border-bottom:1px solid var(--line)}
 .letter{font:600 22px/1 "Source Serif 4",Georgia,serif;text-align:center}
-.value{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.value.unset{color:var(--soft);font-weight:400}
-input[type=range]{width:100%;height:44px;accent-color:var(--slate);background:transparent}
-input[type=range]:disabled{opacity:.35}
+.rate{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.rate button{padding:0;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;font-variant-numeric:tabular-nums}
+.rate button:hover:not(:disabled){border-color:var(--slate)}
+.rate button[aria-pressed=true]{background:var(--slate);border-color:var(--slate);color:var(--bg)}
+.rate button:disabled{opacity:.35;cursor:not-allowed}
 .next-row{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap;margin-top:26px}
 #hint{margin:0;color:var(--soft);font-size:14px}
-.slider .ends{display:none;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:-6px}
+.rating .ends{display:none;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
 @media(max-width:600px){
   .scale{display:none}
-  .version{grid-template-columns:36px 1fr 44px;grid-template-areas:"l p v" "s s s";row-gap:4px}
-  .letter{grid-area:l}.version .play{grid-area:p;justify-self:start}.value{grid-area:v}
-  .version .slider{grid-area:s}
-  .slider .ends{display:flex}
+  .version{grid-template-columns:36px 1fr;grid-template-areas:"l p" "s s";row-gap:8px}
+  .letter{grid-area:l}.version .play{grid-area:p;justify-self:start}
+  .version .rating{grid-area:s}
+  .rate{gap:3px}
+  .rating .ends{display:flex}
 }
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;padding:18px 0 40px}
 footer p{max-width:70ch;margin:0}

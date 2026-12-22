@@ -18,12 +18,12 @@
 
 <section id="intro" hidden>
   <h1>How alike do these sounds seem?</h1>
-  <p class="lede">You will hear ten everyday sounds. Each comes with five other versions, in a random order. For each version, rate how similar it sounds to the original.</p>
+  <p class="lede">You will hear ten everyday sounds. Each comes with three other versions, in a random order. For each version, rate how similar it sounds to the original.</p>
   <ul class="facts">
-    <li><b>0</b> means unrecognisable, <b>100</b> means perfect.</li>
+    <li>Rate each version from <b>1</b> to <b>10</b>: <b>1</b> means unrecognisable, <b>10</b> means perfect.</li>
     <li>A perfect version is not an exact copy. It sounds as if it had been recorded a few moments later, in the same place.</li>
     <li>Listen to every version at least once. Replay anything as often as you like.</li>
-    <li>Use headphones in a quiet room. It takes about 12 minutes.</li>
+    <li>Use headphones in a quiet room. It takes about 8 minutes.</li>
   </ul>
   <p class="anon">It is anonymous: the test stores only your ratings and which sounds you heard. It asks for nothing about you and stores no name, email or address.</p>
   <div class="setup">
@@ -38,10 +38,10 @@
     <button class="play big" id="original-play" type="button" aria-label="Play the original"><span class="icon"></span>Original</button>
     <p>Listen to the original, then rate each version below against it.</p>
   </div>
-  <div class="scale" aria-hidden="true"><span class="ends"><span>0 · unrecognisable</span><span>100 · perfect</span></span></div>
+  <div class="scale" aria-hidden="true"><span class="ends"><span>1 · unrecognisable</span><span>10 · perfect</span></span></div>
   <ol id="versions"></ol>
   <div class="next-row">
-    <p id="hint">Play every version and move every slider to go on.</p>
+    <p id="hint">Play every version and give each a rating to go on.</p>
     <button class="primary" id="next" type="button" disabled>Next</button>
   </div>
 </section>
@@ -61,7 +61,7 @@
 
 </main>
 <footer><div class="wrap">
-  <p><b>About the sounds.</b> The original recordings are from the sound texture examples published by Antognini, Hoffman &amp; Weiss (<i>Audio texture synthesis with random neural networks</i>, ICASSP 2019), and are used with permission for this listening study only. Please do not download or reuse them. Some versions were made with the methods of Caracalla &amp; Roebel (<i>Sound texture synthesis using RI spectrograms</i>, ICASSP 2020) and of Antognini et al., for comparison. The test follows Caracalla &amp; Roebel's listening test.</p>
+  <p><b>About the sounds.</b> The original recordings are from the sound texture examples published by Antognini, Hoffman &amp; Weiss (<i>Audio texture synthesis with random neural networks</i>, ICASSP 2019). Some versions were made with the methods of Caracalla &amp; Roebel (<i>Sound texture synthesis using RI spectrograms</i>, ICASSP 2020) and of Antognini et al., for comparison. The recordings and these versions are used with the permission of the authors of both papers, for this listening study only. Please do not download or reuse them. The test is adapted from Caracalla &amp; Roebel's listening test.</p>
 </div></footer>
 <script src="app.js"></script>
 </body>

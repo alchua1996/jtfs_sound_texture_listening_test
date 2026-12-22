@@ -1,5 +1,6 @@
-// Listening test after Caracalla & Roebel (ICASSP 2020): per texture, the original, then five hidden versions in a
-// random order, each rated 0 (unrecognisable) to 100 (perfect) for how similar it sounds to the original.
+// Listening test after Caracalla & Roebel (ICASSP 2020): per texture, the original, then the hidden versions in a
+// random order, each rated on test.json's scale, 1 (unrecognisable) to 10 (perfect), for how similar it sounds to the
+// original. Caracalla & Roebel used 0-100 on a slider; here it is ten buttons, nothing picked until the listener picks.
 // Nothing about the listener is asked or stored: a random session id, the ratings, which sounds were heard,
 // how often each was played and how long each texture took. One completed test per browser.
 {
@@ -15,7 +16,7 @@ const uuid = () => crypto.randomUUID ? crypto.randomUUID()
       (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-let test, state, shownAt = 0;
+let test, state, shownAt = 0, LO = 1, HI = 10;
 
 // ---- sound: one at a time ----
 const audio = new Audio();
@@ -59,7 +60,7 @@ function newState() {
     session: uuid(), version: test.version, started: false, current: 0, seconds: 0,
     trials: shuffle(test.trials.map(t => ({
       clip: t.id, reference: t.reference, seconds: 0,
-      samples: shuffle(t.slots.map(ids => ({ stimulus: ids[Math.floor(Math.random() * ids.length)], rating: 0, touched: false, plays: 0 })))
+      samples: shuffle(t.slots.map(ids => ({ stimulus: ids[Math.floor(Math.random() * ids.length)], rating: null, plays: 0 })))
         .map((s, i) => ({ ...s, letter: LETTERS[i] })),
     }))),
   };
@@ -77,21 +78,25 @@ function renderTrial() {
     li.className = 'version';
     li.innerHTML = `<span class="letter"></span>
       <button class="play" type="button"><span class="icon"></span><span class="label">Play</span></button>
-      <div class="slider"><input type="range" min="0" max="100" step="1"><div class="ends"><span>0 · unrecognisable</span><span>100 · perfect</span></div></div>
-      <span class="value"></span>`;
-    const [letter, btn, range, value] = [li.querySelector('.letter'), li.querySelector('button'), li.querySelector('input'), li.querySelector('.value')];
+      <div class="rating"><div class="rate" role="group"></div><div class="ends"><span>${LO} · unrecognisable</span><span>${HI} · perfect</span></div></div>`;
+    const [letter, btn, rate] = [li.querySelector('.letter'), li.querySelector('.play'), li.querySelector('.rate')];
     letter.textContent = s.letter;
     btn.setAttribute('aria-label', `Play version ${s.letter}`);
     if (s.plays) btn.classList.add('heard');
-    range.setAttribute('aria-label', `Rating for version ${s.letter}, 0 unrecognisable to 100 perfect`);
-    range.value = s.rating;
-    range.disabled = !s.plays;
-    const showValue = () => { value.textContent = s.touched ? s.rating : '–'; value.classList.toggle('unset', !s.touched); };
-    showValue();
+    rate.setAttribute('aria-label', `Rating for version ${s.letter}, ${LO} unrecognisable to ${HI} perfect`);
+    const marks = [];
+    for (let v = LO; v <= HI; v++) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = v; b.disabled = !s.plays;
+      b.setAttribute('aria-label', `Version ${s.letter}: ${v}`);
+      b.addEventListener('click', () => { s.rating = v; showRating(); save(); check(); });
+      marks.push(b); rate.appendChild(b);
+    }
+    const showRating = () => marks.forEach((b, i) => b.setAttribute('aria-pressed', LO + i === s.rating));
+    showRating();
     btn.addEventListener('click', () => toggle(btn, s.stimulus, () => {
-      s.plays++; range.disabled = false; save(); check();
+      s.plays++; marks.forEach(b => b.disabled = false); save(); check();
     }));
-    range.addEventListener('input', () => { s.rating = +range.value; s.touched = true; showValue(); save(); check(); });
     ol.appendChild(li);
   }
   const ob = $('original-play');
@@ -105,9 +110,9 @@ function renderTrial() {
 
 function check() {
   const t = state.trials[state.current];
-  const left = t.samples.filter(s => !s.plays || !s.touched).length;
+  const left = t.samples.filter(s => !s.plays || s.rating == null).length;
   $('next').disabled = left > 0;
-  $('hint').textContent = left ? `Play every version and move every slider to go on (${left} left).` : '';
+  $('hint').textContent = left ? `Play every version and give each a rating to go on (${left} left).` : '';
 }
 
 function save() {
@@ -156,6 +161,7 @@ async function send() {
 async function boot() {
   try {
     test = await (await fetch('test.json', { cache: 'no-store' })).json();
+    [LO, HI] = test.scale || [LO, HI];
   } catch {
     $('loading').firstElementChild.textContent = 'The test could not be loaded. Please reload the page.';
     return;
