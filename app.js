@@ -162,6 +162,9 @@ async function boot() {
   try {
     test = await (await fetch('test.json', { cache: 'no-store' })).json();
     [LO, HI] = test.scale || [LO, HI];
+    const n = test.trials[0].slots.length;
+    $('n-versions').textContent = ['one', 'two', 'three', 'four', 'five', 'six', 'seven'][n - 1] || n;
+    $('minutes').textContent = 2 * n + 2;
   } catch {
     $('loading').firstElementChild.textContent = 'The test could not be loaded. Please reload the page.';
     return;
